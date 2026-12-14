@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm install --no-save @earendil-works/pi-coding-agent@latest @earendil-works/pi-ai@latest @earendil-works/pi-tui@latest
-      - run: npm ls @earendil-works/pi-coding-agent
+      # Only says which Pi the suite is about to run against. The root pins an exact Pi, so
+      # `npm ls` calls the newer one invalid and exits non-zero: that must not end the job.
+      - run: npm ls @earendil-works/pi-coding-agent || true
       - run: npm run typecheck
       - run: npm test
